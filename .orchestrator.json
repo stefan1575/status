@@ -1,0 +1,33 @@
+{
+  "ci": "check",
+  "check": "node scripts/check.ts",
+  "test": ["node", "scripts/test.ts", "{file}", "{junit}"],
+  "journeys": "tests/e2e",
+  "proof": "proof",
+  "show": "From a fresh checkout: `bun install`, then `bun x playwright install chromium` once on a machine that has never run the journeys. A change someone could see is shown by a journey in tests/e2e that walks it the way a person would and calls shot(\"<name>\") at each step they'd look at (fixtures in tests/e2e/helpers.ts). `node scripts/test.ts tests/e2e/<file>.spec.ts <junit report>` builds the app, serves it on a free port, runs that file's journeys, leaves the screenshots in .proof/runs/, and stops the app; `node scripts/check.ts` does the same for every journey and the rest of the check. GitHub's check takes the screenshots that count and uploads them as the `proof` artifact, so take none by hand. To click through the app yourself: `node scripts/dev.ts`, which prints its address and stops with Ctrl+C.",
+  "owned": [
+    ".orchestrator.json",
+    ".github/**",
+    "AGENTS.md",
+    "eslint.config.js",
+    "eslint-rules/**",
+    "tsconfig.json",
+    "playwright.config.ts",
+    "vitest.config.ts",
+    "tests/proof/**",
+    "scripts/**",
+    ".prettierignore",
+    "prettier.config.js",
+    ".gitattributes",
+    "tests/e2e/helpers.ts",
+    "tests/unit/doors.test.ts",
+    "tests/unit/banned.test.ts",
+    "tests/unit/proof.test.ts",
+    "tests/unit/clock.test.ts",
+    "src/test/setup.ts",
+    "src/lib/clock.ts",
+    "src/ui/action.tsx",
+    "src/ui/use-action.ts",
+    "src/ui/action.test.tsx"
+  ]
+}
